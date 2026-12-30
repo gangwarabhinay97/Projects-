@@ -183,7 +183,12 @@ export const channels = [
    poster: 'media/my-reel.webp'   shape: 'tall' (9:16) or 'wide' (16:9)
    An item without src, youtube or link is an empty slot, hidden on the published site. */
 export const videos = [
-  // { title: 'Drunks', kind: 'Reels', shape: 'tall', role: 'Editor', tools: 'CapCut', src: 'media/drunks.mp4', poster: '', text: '' },
+  { title: 'Good food, good vibe', kind: 'Cafe', shape: 'tall', role: 'Edit', src: 'media/edit-dakshiini-vibe.mp4', poster: 'media/edit-dakshiini-vibe.webp', text: 'The Dakshiini Cafe. Cut to a voiceover, with captions.' },
+  { title: 'The Status, Jaipur', kind: 'Real estate', shape: 'tall', role: 'Edit', src: 'media/edit-the-status.mp4', poster: 'media/edit-the-status.webp', text: 'Speed ramps and 3D text placed inside the room.' },
+  { title: 'House by the sea', kind: 'Real estate', shape: 'wide', role: 'Edit', src: 'media/edit-property-film.mp4', poster: 'media/edit-property-film.webp', text: 'A property walk-through, paced with speed ramps.' },
+  { title: 'Filter Coffee', kind: 'Cafe', shape: 'tall', role: 'Edit', src: 'media/edit-filter-coffee.mp4', poster: 'media/edit-filter-coffee.webp', text: 'The Dakshiini Cafe. A colour-graded product reel.' },
+  { title: 'The Dakshiini opener', kind: 'Cafe', shape: 'tall', role: 'Edit', src: 'media/edit-dakshiini-opener.mp4', poster: 'media/edit-dakshiini-opener.webp', text: 'The cafe front assembles itself with masking.' },
+  { title: 'Lemon Rice', kind: 'Cafe', shape: 'tall', role: 'Edit', src: 'media/edit-lemon-rice.mp4', poster: 'media/edit-lemon-rice.webp', text: 'The Dakshiini Cafe. From empty pan to plate.' },
 ]
 export const editTools = 'Past work includes edits for Drunks. I cut in CapCut and DaVinci Resolve, with Claude in the workflow.'
 

@@ -19,9 +19,9 @@ function Clip({ v, onOpen }) {
         {!ok && <><Guides /><span className="absolute inset-0 grid place-items-center p-4 text-center"><span className="tape">Add your video here</span></span></>}
         {ok && <span className="absolute inset-0 grid place-items-center bg-house/25 transition-colors group-hover:bg-transparent"><span className="grid h-20 w-20 place-items-center rounded-full bg-cue transition-transform duration-300 group-hover:scale-115"><Play fill="currentColor" size={30} className="ml-1" /></span></span>}
       </span>
-      <span className="mt-3 block font-display text-3xl font-black leading-none">{v.title}</span>
-      <span className="block text-white/75">{[v.kind, v.role, v.tools].filter(Boolean).join(', ')}</span>
-      {v.text && <span className="block max-w-[34ch] text-white/75">{v.text}</span>}
+      <span className="mt-3 block w-0 min-w-full font-display text-3xl font-black leading-none">{v.title}</span>
+      <span className="mt-1 block w-0 min-w-full text-white/75">{[v.kind, v.role, v.tools].filter(Boolean).join(', ')}</span>
+      {v.text && <span className="block w-0 min-w-full text-white/75">{v.text}</span>}
     </>
   )
   return ok
@@ -56,7 +56,7 @@ export default function Creative() {
         </ul>
         <a href="#contact" onClick={(e) => { e.preventDefault(); scrollTo('#contact') }} className="btn btn-red mt-10">Ask for an edit</a>
       </div>
-      <dialog ref={dlg} onClose={() => setOpen(null)} onClick={(e) => e.target === dlg.current && setOpen(null)} className="m-auto max-h-[92svh] max-w-[94vw] bg-transparent text-white" aria-label={open?.title}>
+      <dialog ref={dlg} onClose={() => { if (!dlg.current?.open) setOpen(null) }} onClick={(e) => e.target === dlg.current && setOpen(null)} className="m-auto max-h-[92svh] max-w-[94vw] bg-transparent text-white" aria-label={open?.title}>
         {open && <div className="relative">
           <button onClick={() => setOpen(null)} aria-label="Close video" className="absolute right-3 top-3 z-10 grid h-12 w-12 place-items-center rounded-full bg-house/80"><X /></button>
           {open.src ? <video src={open.src} poster={open.poster || undefined} controls autoPlay playsInline className="max-h-[86svh] max-w-[94vw]" /> : <iframe title={open.title} src={`https://www.youtube-nocookie.com/embed/${open.youtube}?autoplay=1&rel=0`} allow="autoplay; encrypted-media; fullscreen" allowFullScreen className={open.shape === 'tall' ? 'aspect-[9/16] h-[84svh]' : 'aspect-video w-[min(94vw,1200px)]'} />}
