@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-house: #0b090b;
+  --color-velvet: #a90f25;
+  --color-cue: #e8283c;
+  --color-go: #2fd67b;
+  --color-paper: #f3f2f1;
+  --color-ink: #161216;
+  --font-sans: 'Sofia Sans Variable', system-ui, sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --font-marker: 'Permanent Marker', cursive;
+}
+
+@layer base {
+  html { background: var(--color-house); color-scheme: dark; scrollbar-color: #5a4a4e var(--color-house); }
+  body { margin: 0; font-family: var(--font-sans); font-size: 17px; line-height: 1.55; color: #fff; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 0.9; letter-spacing: -0.005em; text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-go); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-cue); color: #fff; }
+}
+
+@utility wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+@utility strip-pad { padding-inline: calc(max(0px, (100vw - 1400px) / 2) + max(20px, 4vw)); }
+@utility h-xl { font-size: clamp(3.4rem, 9.4vw, 9.5rem); }
+@utility h-lg { font-size: clamp(2.9rem, 6.6vw, 6.5rem); }
+@utility h-md { font-size: clamp(2rem, 3.2vw, 3rem); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 52px; padding: 0 1.5rem; border-radius: 6px; font-weight: 750; font-size: 1.05rem; text-decoration: none; transition: background-color .25s, color .25s, transform .25s; }
+.btn:active { transform: translateY(1px); }
+.btn-red { background: var(--color-cue); color: #fff; } .btn-red:hover { background: #fff; color: var(--color-ink); }
+.btn-line { background: rgb(255 255 255 / .1); color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .45); } .btn-line:hover { background: #fff; color: var(--color-ink); }
+.btn-ink { background: var(--color-ink); color: #fff; } .btn-ink:hover { background: var(--color-cue); }
+
+.link { position: relative; text-decoration: none; }
+.link::after { content: ''; position: absolute; inset: auto 0 -3px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.link:hover::after, .link[aria-current='true']::after { transform: scaleX(1); transform-origin: left; }
+
+/* gaffer tape note, only seen while editing */
+.tape { display: inline-block; font-family: var(--font-marker); font-size: 15px; line-height: 1.25; color: #1a1613; background: #f4f0e4; padding: 7px 16px 6px; transform: rotate(-1.2deg); clip-path: polygon(0 6%, 1.2% 30%, 0 52%, 1.4% 78%, .3% 100%, 99.2% 97%, 100% 70%, 98.8% 46%, 100% 22%, 99% 0); }
+
+/* the GO button */
+.go { display: grid; place-items: center; border-radius: 50%; border: 0; background: radial-gradient(circle at 50% 32%, #7ff5b1, var(--color-go) 46%, #12964e); color: #04240f; font-family: var(--font-display); font-weight: 900; line-height: 1; box-shadow: 0 0 0 5px #1b181c, 0 0 0 7px #423b41, 0 7px 0 7px #0a090a; transition: transform .12s, box-shadow .12s; }
+.go:hover { filter: brightness(1.08); }
+.go:active { transform: translateY(5px); box-shadow: 0 0 0 5px #1b181c, 0 0 0 7px #423b41, 0 2px 0 7px #0a090a; }
+
+.strip { scrollbar-width: none; cursor: grab; } .strip::-webkit-scrollbar { display: none; } .strip.dragging { cursor: grabbing; } .strip.dragging * { pointer-events: none; }
+
+.field { width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 6px; border: 1.5px solid #b9b3b3; background: #fff; color: var(--color-ink); font: inherit; font-size: 16px; color-scheme: light; }
+.field:focus { outline: 3px solid var(--color-cue); outline-offset: 0; border-color: transparent; }
+.field[aria-invalid='true'] { border-color: #b30f26; }
+
+dialog::backdrop { background: rgb(5 4 6 / .92); }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
